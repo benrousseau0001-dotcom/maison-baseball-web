@@ -1,0 +1,123 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../components/Hero.astro';
+import CallToAction from '../components/CallToAction.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+---
+
+<SiteLayout title="À propos">
+  <Hero eyebrow={"À propos"} title={"Le baseball s'apprend aussi à la maison"} description={"Maison Baseball est né d'une constatation simple : entre deux pratiques, il n'y a pas toujours de terrain disponible. Il y a un garage, un mur et beaucoup d'envie de progresser."} />
+
+  <div class="histoire">
+    <h2>L'histoire</h2>
+    <p>Maison Baseball, c'est d'abord l'histoire d'un <strong>jeune joueur de baseball</strong> qui voulait progresser plus vite que le rythme des pratiques. Comme beaucoup de joueurs, il n'avait pas accès à un terrain tous les jours — mais il avait un garage, un peu de matériel et beaucoup de motivation.</p>
+    <p>En cherchant des exercices pour s'entraîner en petit espace, il a remarqué que la plupart des ressources s'adressent à des entraîneurs ou supposent un terrain réglementaire. Alors il a rassemblé, testé et organisé les exercices qui <strong>fonctionnent vraiment à l'intérieur</strong>, avec du matériel simple, et en a fait une formation complète.</p>
+    <p>Cette formation est le programme qu'il aurait aimé avoir au départ : <strong>20 capsules en 5 sections</strong>, une progression claire de la prise en main jusqu'aux exercices avancés, et tout ce qui est enseigné pensé pour la maison.</p>
+    </div>
+
+  <div class="valeurs">
+    <h2>Ce qui guide Maison Baseball</h2>
+    <div class="grille-valeurs">
+      <div class="valeur">
+        <div class="icone">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-5-4-8-7.5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 3.5-3 7-8 11z"/></svg>
+        </div>
+        <h3>La passion du baseball</h3>
+        <p>Chaque capsule part du terrain réel : ce qui arrive en match, et comment s'y préparer, même sans terrain.</p>
+      </div>
+      <div class="valeur">
+        <div class="icone">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
+        </div>
+        <h3>Chez vous, vraiment</h3>
+        <p>Une promesse tenue : pas d'exercice qui exige un terrain, un filet professionnel ou du matériel rare. Un garage ou un espace assez grand suffit.</p>
+      </div>
+      <div class="valeur">
+        <div class="icone">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l4-8 4 5 4-9 4 12"/><path d="M3 21h18"/></svg>
+        </div>
+        <h3>Une progression claire</h3>
+        <p>Les sections se suivent dans un ordre pensé : on maîtrise une base avant de passer à la suivante. Vous avancez à votre rythme.</p>
+      </div>
+      <div class="valeur">
+        <div class="icone">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>La sécurité d'abord</h3>
+        <p>Chaque capsule précise l'espace nécessaire, le matériel adapté et les précautions à prendre, surtout pour les exercices avec partenaire.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="methode">
+    <div class="interieur">
+      <h2>La formation en chiffres</h2>
+      <p>Un programme structuré, conçu pour les 8 à 13 ans, débutants comme joueurs déjà en équipe.</p>
+      <div class="chiffres">
+        <div class="chiffre"><div class="n">20</div><div class="l">Capsules vidéo</div></div>
+        <div class="chiffre"><div class="n">5</div><div class="l">Sections de formation</div></div>
+        <div class="chiffre"><div class="n">90</div><div class="l">Jours d'accès</div></div>
+        <div class="chiffre"><div class="n">8–13</div><div class="l">Ans visés</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ia">
+    <h2>Une IA à votre service en tout temps</h2>
+    <p>Chaque abonnement inclut un accompagnement par intelligence artificielle : une question sur un exercice, une difficulté avec une capsule, un doute sur le matériel ? Vous obtenez une réponse claire, quand vous en avez besoin, sans attendre le prochain cours.</p>
+    <ButtonLink class="btn btn-contour" href="/formation/">Voir la formation</ButtonLink>
+  </div>
+
+  <CallToAction class="cta-fin">
+    <h2 style="font-size:26px; text-transform:uppercase;">Pas besoin d'un terrain pour progresser.</h2>
+    <p style="color:var(--texte-doux); margin:10px 0 24px;">Commencez dès aujourd'hui, chez vous.</p>
+    <ButtonLink class="btn btn-orange" href="/abonnement/">Je m'abonne - 60 $ / 90 jours</ButtonLink>
+  </CallToAction>
+</SiteLayout>
+
+<style is:global>
+
+  h1, h2, h3, h4 { font-family: var(--font-title); letter-spacing: .5px; }
+
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+  .btn { display: inline-block; padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1.6px; }
+  .btn-orange { background: var(--orange); color: var(--marine); }
+  .btn-contour { border: 1px solid var(--orange); color: var(--orange-clair); background: transparent; }
+
+  .hero { text-align: center; padding: 70px 24px 50px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 14px; }
+  .hero p:not(.eyebrow) { font-size: 17px; line-height: 1.6; max-width: 580px; margin: 0 auto; color: var(--texte-doux); }
+
+  /* Bloc histoire */
+  .histoire { max-width: 720px; margin: 0 auto 70px; padding: 0 24px; }
+  .histoire h2 { font-size: 26px; text-transform: uppercase; margin-bottom: 20px; }
+  .histoire p { font-size: 15px; line-height: 1.75; color: var(--texte-doux); margin-bottom: 16px; }
+  .histoire p strong { color: var(--white); }
+
+  /* Valeurs */
+  .valeurs { max-width: 900px; margin: 0 auto 70px; padding: 0 24px; }
+  .valeurs h2 { text-align: center; font-size: 26px; text-transform: uppercase; margin-bottom: 34px; }
+  .grille-valeurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .valeur { background: var(--marine-2); border: 1px solid var(--border-card); border-radius: var(--radius-card); padding: 28px 24px; }
+  .valeur .icone { color: var(--orange); margin-bottom: 16px; }
+  .valeur h3 { font-size: 15px; text-transform: uppercase; margin-bottom: 10px; }
+  .valeur p { font-size: 13px; line-height: 1.6; color: var(--texte-doux); }
+
+  /* Comment fonctionne la formation (rappel) */
+  .methode { background: var(--surface-dark); border-top: 1px solid var(--marine-2); border-bottom: 1px solid var(--marine-2); padding: 60px 24px; margin-bottom: 70px; }
+  .methode .interieur { max-width: 760px; margin: 0 auto; }
+  .methode h2 { text-align: center; font-size: 26px; text-transform: uppercase; margin-bottom: 12px; }
+  .methode > .interieur > p { text-align: center; font-size: 15px; line-height: 1.6; color: var(--texte-doux); margin-bottom: 34px; }
+  .chiffres { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+  .chiffre { text-align: center; }
+  .chiffre .n { font-family: var(--font-title); font-size: 44px; font-weight: 700; color: var(--orange); line-height: 1; }
+  .chiffre .l { font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--texte-doux); margin-top: 8px; }
+
+  /* IA incluse */
+  .ia { max-width: 720px; margin: 0 auto 70px; padding: 0 24px; text-align: center; }
+  .ia h2 { font-size: 26px; text-transform: uppercase; margin-bottom: 16px; }
+  .ia p { font-size: 15px; line-height: 1.7; color: var(--texte-doux); margin-bottom: 10px; }
+  .ia .btn { margin-top: 12px; }
+
+  @media (max-width: 720px) {  .chiffres { gap: 24px; } }
+</style>

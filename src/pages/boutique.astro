@@ -1,0 +1,155 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CallToAction from '../components/CallToAction.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+---
+
+<SiteLayout title="Boutique">
+  <Hero eyebrow={"Boutique"} title={"Le matériel de chaque capsule, au bon endroit"} description={"Chaque produit est rangé selon la section de formation où il sert. Vous suivez une capsule, vous repérez sa section, vous avez exactement ce qu'il faut."}>
+    <p>Catalogue de démonstration · prix indicatifs.</p>
+  </Hero>
+
+  <div class="rappel">
+    <p>Déjà abonné ? Le matériel de chaque capsule vous est rappelé au début de la vidéo. Cette boutique sert simplement à vous le procurer sans chercher ailleurs. <a href="/formation/">Revoir la formation</a></p>
+  </div>
+
+  <div class="filtres" aria-label="Filtrer le matériel">
+    <button class="filtre actif" data-filtre="tout">Tout le matériel</button>
+    <button class="filtre" data-filtre="frappe">Frappe</button>
+    <button class="filtre" data-filtre="lancer">Lancer</button>
+    <button class="filtre" data-filtre="attraper">Attraper</button>
+    <button class="filtre" data-filtre="coordination">Coordination</button>
+  </div>
+
+  <div class="boutique">
+    <div class="grille">
+
+      <ProductCard id="1" sections="frappe lancer attraper" label="Frappe · Lancer · Attraper" title="Balles de baseball (lot de 2)" usage="Utilisées dans : Frappe, Lancer, Attraper" price={15} unit="le lot">
+        <Fragment slot="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 8.5c2 1 4 1 6 0s4-1 6 0"/><path d="M6 12c2 1 4 1 6 0s4-1 6 0"/><path d="M6 15.5c2 1 4 1 6 0s4-1 6 0"/></svg></Fragment>
+        Deux balles ordinaires, le format utilisé dans la plupart des capsules. Elles servent dès la première section et restent utiles dans tout le programme.
+      </ProductCard>
+
+      <ProductCard id="2" sections="frappe" label="Frappe" title="Tee de frappe" usage="Utilisé dans : Frappe" price={30}>
+        <Fragment slot="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21h12"/><path d="M12 21V6"/><path d="M9 6h6l-1.5-3h-3z"/><circle cx="12" cy="3" r="0"/></svg></Fragment>
+        Le support réglable pour travailler la frappe en autonomie, sans lanceur. Il permet de répéter le même mouvement jusqu'à ce que le geste devienne naturel.
+      </ProductCard>
+
+      <ProductCard id="3" sections="lancer" label="Lancer" title="Craie de marquage" usage="Utilisée dans : Lancer" price={5}>
+        <Fragment slot="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><circle cx="15" cy="15" r="1.5"/><path d="M9 9l6 6"/></svg></Fragment>
+        Pour tracer les cibles au mur et au sol dans les capsules de précision. S'efface entièrement, à l'intérieur comme à l'extérieur.
+      </ProductCard>
+
+      <ProductCard id="4" sections="lancer" label="Lancer" title="Cible de lancer (9 poches)" usage="Utilisée dans : Lancer" price={30}>
+        <Fragment slot="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.33h16"/><path d="M4 14.66h16"/><path d="M9.33 4v16"/><path d="M14.66 4v16"/></svg></Fragment>
+        La cible à accrocher au mur ou à la clôture : neuf poches en filet, une pour chaque zone à atteindre. Elle transforme chaque lancer en défi de précision et montre où la balle frappe.
+      </ProductCard>
+
+      <ProductCard id="5" sections="attraper" label="Attraper" title="Sac de balles trouées" usage="Utilisées dans : Attraper" price={20}>
+        <Fragment slot="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/><path d="M5 8l7 4 7-4"/><path d="M12 12v8"/></svg></Fragment>
+        Les balles légères avec trous servent aux premières prises de balle et aux exercices à l'intérieur, sans risque de casse.
+      </ProductCard>
+
+      <ProductCard id="6" sections="coordination" label="Coordination" title="Balles de tennis (lot de 4)" usage="Utilisées dans : Coordination" price={13} unit="le lot">
+        <Fragment slot="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/><path d="M5.5 5.5c2 2.5 2 11 0 13"/><path d="M18.5 5.5c-2 2.5-2 11 0 13"/></svg></Fragment>
+        Quatre balles plus lentes et plus grosses qu'une balle de baseball : idéales pour les exercices de coordination œil-main et les premières prises, à l'intérieur comme à l'extérieur.
+      </ProductCard>
+
+      <ProductCard id="7" sections="coordination" label="Coordination" title="Ballon polyvalent" usage="Utilisé dans : Coordination" price={12}>
+        <Fragment slot="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M4 9c5-2 11-2 16 0"/><path d="M4 15c5 2 11 2 16 0"/><path d="M9 3.5c-2 5.5-2 11.5 0 17"/><path d="M15 3.5c2 5.5 2 11.5 0 17"/></svg></Fragment>
+        Un ballon de volleyball, de soccer ou de caoutchouc, selon ce que vous avez déjà : les capsules de coordination acceptent les trois formats.
+      </ProductCard>
+
+      <ProductCard id="8" sections="frappe lancer attraper coordination" label="Toutes les sections" title="Kit complet Maison Baseball" usage="Utilisé dans : tout le programme" price={90} unit="le kit">
+        <Fragment slot="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18l-1.5 9h-15z"/><path d="M3 6L2 3h2.5"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></Fragment>
+        Tout le matériel disponible en une seule commande : balles de baseball, tee, sac de balles trouées, balles de tennis, ballon et craie. Vous ajoutez le bâton et le gant de votre choix, puis vous êtes prêt pour les 20 capsules.
+      </ProductCard>
+
+    </div>
+  </div>
+
+  <div class="comment">
+    <h2>Comment ça marche</h2>
+    <div class="etape">
+      <div class="num">1</div>
+      <div>
+        <h3>Vous suivez la capsule</h3>
+        <p>Chaque capsule de la formation rappelle le matériel nécessaire au début de la vidéo.</p>
+      </div>
+    </div>
+    <div class="etape">
+      <div class="num">2</div>
+      <div>
+        <h3>Vous trouvez la section correspondante</h3>
+        <p>La boutique est rangée comme la formation : Frappe, Lancer, Attraper, Coordination. Vous filtrez par section et vous voyez seulement ce qui sert à vos capsules.</p>
+      </div>
+    </div>
+    <div class="etape">
+      <div class="num">3</div>
+      <div>
+        <h3>Vous recevez chez vous</h3>
+        <p>Commande simple, livraison à domicile. Vous êtes prêt pour la prochaine séance dans votre garage, sans avoir cherché dans plusieurs magasins.</p>
+      </div>
+    </div>
+  </div>
+
+  <CallToAction class="cta-fin">
+    <h2>Pas besoin d'un terrain pour progresser.</h2>
+    <p>Le matériel arrive chez vous, l'entraînement commence chez vous.</p>
+    <ButtonLink class="btn btn-orange" href="/formation/">Découvrir la formation</ButtonLink>
+  </CallToAction>
+</SiteLayout>
+
+<script>
+  import '../scripts/boutique.js';
+</script>
+
+
+<style is:global>
+
+  h1, h2, h3, h4, .prix { font-family: var(--font-title); letter-spacing: .5px; }
+
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+  .btn { display: inline-block; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 12px; text-decoration: none; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1.6px; font-family: var(--font-body); }
+  .btn-orange { background: var(--orange); color: var(--marine); }
+
+  .hero { text-align: center; padding: 70px 24px 40px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 14px; }
+  .hero p:not(.eyebrow) { font-size: 17px; line-height: 1.6; max-width: 580px; margin: 0 auto; color: var(--texte-doux); }
+
+  .rappel { text-align: center; max-width: 720px; margin: 0 auto 30px; padding: 16px 24px; border: 1px solid var(--marine-2); border-radius: 12px; background: var(--surface-dark); }
+  .rappel p { font-size: 14px; line-height: 1.6; color: var(--texte-doux); }
+  .rappel a { color: var(--orange-clair); font-weight: 600; text-decoration: none; }
+
+  /* Filtres par section de formation */
+  .filtres { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 10px 24px 36px; }
+  .filtre { padding: 10px 22px; border-radius: var(--radius-pill); border: 1px solid var(--marine-2); background: transparent; color: var(--texte-doux); font-family: var(--font-body); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.4px; cursor: pointer; }
+  .filtre:hover { border-color: var(--orange-clair); color: var(--white); }
+  .filtre.actif { background: var(--orange); border-color: var(--orange); color: var(--marine); }
+
+  /* Grille de produits */
+  .boutique { max-width: 1080px; margin: 0 auto; padding: 0 24px 70px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+  .carte { background: var(--marine-2); border: 1px solid var(--border-card); border-radius: var(--radius-card); padding: 24px; display: flex; flex-direction: column; transition: transform .15s ease, border-color .15s ease; }
+  .carte:hover { transform: translateY(-3px); border-color: var(--orange); }
+  .carte .section-tag { align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--orange-clair); border: 1px solid rgba(249,115,22,.4); border-radius: var(--radius-pill); padding: 4px 12px; margin-bottom: 16px; }
+  .carte .icone { color: var(--orange); margin-bottom: 14px; }
+  .carte h3 { font-size: 17px; text-transform: uppercase; margin-bottom: 8px; }
+  .carte .desc { font-size: 13px; line-height: 1.55; color: var(--texte-doux); flex: 1; margin-bottom: 16px; }
+  .carte .caps { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--texte-doux); opacity: .75; margin-bottom: 12px; }
+  .carte .bas { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .carte .prix { font-size: 22px; font-weight: 700; color: var(--orange); }
+  .carte .btn { padding: 10px 16px; font-size: 11px; }
+
+  /* Explication du fonctionnement (recopié en section texte dans Wix) */
+  .comment { max-width: 760px; margin: 0 auto; padding: 10px 24px 80px; }
+  .comment h2 { text-align: center; font-size: 26px; text-transform: uppercase; margin-bottom: 24px; }
+  .etape { display: flex; gap: 18px; align-items: flex-start; background: var(--marine-2); border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; }
+  .etape .num { font-family: var(--font-title); font-size: 26px; font-weight: 700; color: var(--orange); line-height: 1; min-width: 34px; }
+  .etape h3 { font-size: 15px; margin-bottom: 6px; color: var(--white); }
+  .etape p { font-size: 14px; line-height: 1.6; color: var(--texte-doux); }
+
+  .cta-fin h2 { font-size: 26px; text-transform: uppercase; }
+  .cta-fin p { color: var(--texte-doux); margin: 10px 0 24px; }
+</style>

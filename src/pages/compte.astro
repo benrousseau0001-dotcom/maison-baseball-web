@@ -1,0 +1,183 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<SiteLayout title="Mon compte" member demo>
+  <Hero eyebrow={"Espace abonné"} title={"Mon compte"} description={"Votre accès, vos informations et votre progression, réunis au même endroit. Ce compte est celui du parent qui a payé l'accès."}>
+    <div id="confirmation" style="margin-top:14px; font-size:12px; font-weight:600; color:#34D399; border:1px solid rgba(52,211,153,.4); border-radius:999px; padding:7px 16px; display:none;">Vos modifications ont bien été enregistrées.</div>
+  </Hero>
+
+  <div class="grille">
+
+    <div class="carte">
+      <h2>Abonnement</h2>
+      <div class="ligne-info" style="border-bottom:none; padding-bottom:2px;">
+        <span class="libelle">Statut</span>
+        <span class="badge actif">Accès actif</span>
+      </div>
+      <div class="prix-gros" style="margin-top:10px;">60 $ <span>/ 90 jours · paiement unique</span></div>
+      <div class="ligne-info" style="margin-top:14px;"><span class="libelle">Acheté le</span><span class="valeur">16 novembre 2026</span></div>
+      <div class="ligne-info"><span class="libelle">Expire le</span><span class="valeur">14 février 2027</span></div>
+      <div class="ligne-info"><span class="libelle">Temps restant</span><span class="valeur" id="temps-restant">—</span></div>
+      <div class="ligne-info"><span class="libelle">Renouvellement</span><span class="valeur small">Aucun — à vous de prolonger</span></div>
+      <div class="actions">
+        <a href="/abonnement/" class="btn btn-orange">Prolonger mon accès</a>
+        <a href="/tarifs/" class="btn btn-contour">Revoir les tarifs</a>
+      </div>
+    </div>
+
+    <div class="carte">
+      <h2>Vos informations</h2>
+      <div class="ligne-info"><span class="libelle">Parent</span><span class="valeur" id="info-parent">—</span></div>
+      <div class="ligne-info"><span class="libelle">Courriel</span><span class="valeur" id="info-courriel">—</span></div>
+      <div class="ligne-info"><span class="libelle">Mot de passe</span><span class="valeur">••••••••</span></div>
+      <div class="ligne-info"><span class="libelle">Joueur</span><span class="valeur" id="info-joueur">—</span></div>
+      <div class="ligne-info"><span class="libelle">Accès aux capsules</span><span class="valeur small">Uniquement avec ce compte</span></div>
+      <div class="actions">
+        <a href="/compte/modifier/" class="btn btn-contour">Modifier mes informations</a>
+      </div>
+      <p class="sous" style="margin-top:12px;">Dans Wix, l'espace membre laisse chaque parent modifier son courriel et son mot de passe lui-même.</p>
+    </div>
+
+    <div class="carte">
+      <h2>Votre progression</h2>
+      <div class="ligne-info"><span class="libelle">Capsules commencées</span><span class="valeur"><span id="prog-nb">—</span> / 20</span></div>
+      <div class="barre-fond"><div class="barre" id="prog-barre"></div></div>
+      <div class="ligne-info" style="border-bottom:none;"><span class="libelle">Capsule en cours</span><span class="valeur" id="prog-en-cours">—</span></div>
+      <div class="ligne-info" style="border-bottom:none;"><span class="libelle">Capsules vues</span><span class="valeur"><span id="prog-vues">—</span> / 20</span></div>
+      <div class="actions">
+        <a href="/capsules/" class="btn btn-orange">Reprendre mes capsules</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="grille trois-suite">
+
+    <div class="carte">
+      <h2>Historique de paiement</h2>
+      <div class="recu">
+        <div><b>Accès 90 jours — 20 capsules</b><div class="detail">16 novembre 2026 · 60 $ + TPS/TVQ · 68,99 $ au total</div></div>
+        <a href="/recu/">Voir le reçu</a>
+      </div>
+      <div class="recu">
+        <div><b>Exemple : prolongation de 90 jours</b><div class="detail">Si vous prolongez, une nouvelle ligne s'ajoute ici.</div></div>
+        <span class="detail">—</span>
+      </div>
+      <div class="actions">
+        <a href="/boutique/" class="btn btn-contour">Boutique de matériel</a>
+      </div>
+    </div>
+
+    <div class="carte">
+      <h2>Votre session</h2>
+      <p class="sous" style="margin-top:0;">Vous êtes connecté sur cet appareil. Sur un appareil partagé, déconnectez-vous pour protéger l'accès aux capsules.</p>
+      <div class="actions">
+        <button class="btn btn-rouge" id="deconnexion">Se déconnecter</button>
+        <a href="/capsules/" class="btn btn-contour">Retour aux capsules</a>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="note-membre">Démo : les informations sont des exemples et la progression est lue dans ce navigateur (les mêmes données que la page capsules). Dans Wix, l'espace membre gère le compte, le mot de passe, l'historique des achats et la déconnexion automatiquement.</p>
+</SiteLayout>
+
+<script>
+  import { readProgress, startedCount } from '../scripts/progression.js';
+
+  // ===== Démo : informations du compte (modifiées sur la page dédiée) =====
+  const infos = { parent: 'Marc Tremblay', courriel: 'marc@exemple.ca', joueur: 'Nathan', age: '12' };
+  try { Object.assign(infos, JSON.parse(localStorage.getItem('hr_compte_infos')) || {}); } catch (e) {}
+  const infoParent = document.getElementById('info-parent');
+  const infoJoueur = document.getElementById('info-joueur');
+  infoParent.textContent = infos.parent;
+  infoJoueur.textContent = infos.joueur + ', ' + infos.age + ' ans';
+  document.getElementById('info-courriel').textContent = infos.courriel;
+
+  // Confirmation après une modification réussie
+  if (new URLSearchParams(window.location.search).get('maj') === '1') {
+    const conf = document.getElementById('confirmation');
+    conf.style.display = 'inline-block';
+    window.setTimeout(() => { conf.style.display = 'none'; }, 6000);
+  }
+
+  // ===== Démo : progression partagée avec la page capsules (localStorage) =====
+  const etat = readProgress();
+  const nbVues = etat.vues.length;
+  const nbCommencees = startedCount(etat);
+  document.getElementById('prog-nb').textContent = nbCommencees;
+  document.getElementById('prog-vues').textContent = nbVues;
+  document.getElementById('prog-barre').style.width = Math.round(nbCommencees / 20 * 100) + '%';
+  document.getElementById('prog-en-cours').textContent = etat.enCours
+    ? 'Capsule ' + etat.enCours + ' sur 20'
+    : 'Aucune — commencez par la capsule 1';
+
+  // ===== Temps restant avant l'expiration =====
+  const expiration = new Date('2027-02-14T00:00:00');
+  const aujourdHui = new Date(); aujourdHui.setHours(0, 0, 0, 0);
+  const jours = Math.round((expiration - aujourdHui) / 86400000);
+  document.getElementById('temps-restant').textContent = jours > 0 ? jours + ' jour' + (jours > 1 ? 's' : '') : 'Accès expiré';
+
+  // ===== Déconnexion (démo) =====
+  document.getElementById('deconnexion').addEventListener('click', () => {
+    localStorage.removeItem('hr_compte_infos');
+    window.location.href = '/';
+  });
+</script>
+
+<style is:global>
+
+  h1, h2, h3, .prix { font-family: var(--font-title); letter-spacing: .5px; }
+
+  .hero { text-align: center; padding: 40px 24px 18px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(26px, 3.6vw, 36px); margin-bottom: 10px; }
+  .hero p:not(.eyebrow) { font-size: 15px; line-height: 1.6; max-width: 560px; margin: 0 auto; color: var(--texte-doux); }
+
+  /* ===== Grille des blocs ===== */
+  .grille { max-width: 1100px; margin: 0 auto; padding: 10px 24px 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .grille.trois-suite { grid-template-columns: repeat(2, 1fr); }
+
+  .carte { background: var(--marine-2); border: 1px solid var(--border-card); border-radius: var(--radius-card); padding: 22px; display: flex; flex-direction: column; }
+  .carte h2 { font-size: 15px; text-transform: uppercase; margin-bottom: 14px; }
+  .carte .sous { font-size: 12px; color: var(--texte-doux); margin: -10px 0 14px; }
+
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; border-radius: var(--radius-pill); padding: 4px 10px; }
+  .badge.actif { color: var(--vert); border: 1px solid rgba(52,211,153,.45); }
+
+  .ligne-info { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(203,213,225,.1); font-size: 13px; }
+  .ligne-info:last-child { border-bottom: none; }
+  .ligne-info .libelle { color: var(--texte-doux); }
+  .ligne-info .valeur { font-weight: 600; text-align: right; }
+  .ligne-info .valeur.small { font-weight: 400; color: var(--texte-doux); }
+
+  .prix-gros { font-family: var(--font-title); font-size: 34px; font-weight: 700; }
+  .prix-gros span { font-size: 13px; font-weight: 400; color: var(--texte-doux); font-family: var(--font-body); }
+
+  .barre-fond { height: 9px; background: var(--surface-dark); border-radius: var(--radius-pill); overflow: hidden; margin: 8px 0 6px; }
+  .barre { height: 100%; background: var(--orange); border-radius: var(--radius-pill); width: 0%; }
+
+  .btn { display: inline-block; font-family: var(--font-body); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; padding: 11px 20px; border-radius: var(--radius-pill); text-decoration: none; text-align: center; cursor: pointer; border: none; }
+  .btn-orange { background: var(--orange); color: var(--marine); }
+  .btn-orange:hover { background: var(--orange-clair); }
+  .btn-contour { background: transparent; border: 1px solid var(--marine-2); color: var(--texte-doux); }
+  .btn-contour:hover { border-color: var(--orange-clair); color: var(--white); }
+  .btn-rouge { background: transparent; border: 1px solid rgba(248,113,113,.5); color: var(--rouge); }
+  .btn-rouge:hover { background: rgba(248,113,113,.12); }
+
+  .carte .actions { margin-top: auto; padding-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .recu { padding: 10px 0; border-bottom: 1px solid rgba(203,213,225,.1); font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .recu:last-child { border-bottom: none; }
+  .recu .detail { color: var(--texte-doux); }
+  .recu a { color: var(--orange-clair); font-weight: 600; text-decoration: none; font-size: 12px; }
+
+  .note-membre { text-align: center; font-size: 13px; color: var(--texte-doux); max-width: 640px; margin: 0 auto; padding: 6px 24px 60px; line-height: 1.6; }
+
+  @media (max-width: 940px) {
+
+    .grille, .grille.trois-suite { grid-template-columns: 1fr; }
+  }
+</style>

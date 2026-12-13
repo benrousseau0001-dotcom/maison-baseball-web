@@ -1,0 +1,9 @@
+---
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: className = 'btn btn-orange' } = Astro.props;
+---
+
+<a class={className} href={href}><slot /></a>

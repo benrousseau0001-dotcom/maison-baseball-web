@@ -1,0 +1,24 @@
+---
+interface Props {
+  id: string;
+  sections: string;
+  label: string;
+  title: string;
+  usage: string;
+  price: number;
+  unit?: string;
+}
+const { id, sections, label, title, usage, price, unit = "l’unité" } = Astro.props;
+---
+
+<article class="carte" data-sections={sections}>
+  <span class="section-tag">{label}</span>
+  <div class="icone" aria-hidden="true"><slot name="icon" /></div>
+  <h3>{title}</h3>
+  <p class="desc"><slot /></p>
+  <p class="caps">{usage}</p>
+  <div class="bas">
+    <span class="prix">{price} $</span>
+    <button type="button" class="btn btn-orange" data-add-product={id} data-price={price} data-unit={unit} aria-label={`Ajouter au panier : ${title}`}>Ajouter</button>
+  </div>
+</article>

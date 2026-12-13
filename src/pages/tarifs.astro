@@ -1,0 +1,82 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../components/Hero.astro';
+import CallToAction from '../components/CallToAction.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+---
+
+<SiteLayout title="Tarifs">
+  <Hero eyebrow={"Tarification"} title={"Un accès simple, un prix clair"} description={"Toutes les capsules, pendant 90 jours. Vous commencez quand vous voulez et vous avancez à votre rythme."} />
+
+  <div class="offre">
+    <div class="carte-prix">
+      <div class="nom">Accès complet</div>
+      <div class="prix">60 $ <small>CA / 90 jours</small></div>
+      <div class="note">Un paiement unique, pas de renouvellement automatique.</div>
+      <ul class="inclut">
+        <li><span class="coche">✓</span> Les 20 capsules vidéo, incluant les 5 sections complètes</li>
+        <li><span class="coche">✓</span> Accès illimité pendant 90 jours, à volonté</li>
+        <li><span class="coche">✓</span> L'ordre de visionnement conseillé, mais vous avancez à votre rythme</li>
+        <li><span class="coche">✓</span> Le matériel nécessaire expliqué dès la première capsule</li>
+        <li><span class="coche">✓</span> Une IA à votre service en tout temps</li>
+      </ul>
+      <ButtonLink class="btn btn-orange" href="/abonnement/">Je m'abonne</ButtonLink>
+    </div>
+  </div>
+
+  <div class="faq">
+    <h2>Questions fréquentes</h2>
+    <div class="q">
+      <h3>De quoi ai-je besoin pour suivre la formation ?</h3>
+      <p>Vous aurez besoin d'un bâton, d'un gant, de deux balles de baseball ordinaires, d'un sac de balles trouées, d'une balle de tennis, de la craie, d'un partenaire et d'un tee. Selon les capsules, vous aurez aussi besoin d'un ballon de volleyball, de soccer ou de caoutchouc, ainsi que d'une planche de bois. Tout est expliqué dans la capsule d'accueil.</p>
+    </div>
+    <div class="q">
+      <h3>Où est-ce que je m'entraîne ?</h3>
+      <p>Vous vous entraînez à l'intérieur, chez vous : dans un garage ou un espace intérieur assez grand. Vous n'avez pas besoin d'un vrai terrain de baseball.</p>
+    </div>
+    <div class="q">
+      <h3>La formation convient-elle à mon enfant ?</h3>
+      <p>Oui. Elle est conçue pour les 8 à 13 ans, débutants comme joueurs déjà en équipe. Votre enfant progresse à son rythme et peut revoir les exercices autant de fois qu'il veut.</p>
+    </div>
+    <div class="q">
+      <h3>Que se passe-t-il après les 90 jours ?</h3>
+      <p>Votre accès se termine après 90 jours. Il n'y a pas de renouvellement surprise : si vous voulez continuer, vous repartez simplement pour une nouvelle période.</p>
+    </div>
+  </div>
+
+  <CallToAction class="cta-fin">
+    <h2 style="font-size:26px; text-transform:uppercase;">Pas besoin d'un terrain pour progresser.</h2>
+    <p style="color:var(--texte-doux); margin:10px 0 24px;">Commencez dès aujourd'hui, dans votre garage.</p>
+    <ButtonLink class="btn btn-orange" href="/abonnement/">Je m'abonne - 60 $ / 90 jours</ButtonLink>
+  </CallToAction>
+</SiteLayout>
+
+<style is:global>
+
+  h1, h2, h3, h4, .prix { font-family: var(--font-title); letter-spacing: .5px; }
+
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+  .btn { display: inline-block; padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1.6px; }
+  .btn-orange { background: var(--orange); color: var(--marine); }
+
+  .hero { text-align: center; padding: 70px 24px 50px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 14px; }
+  .hero p:not(.eyebrow) { font-size: 17px; line-height: 1.6; max-width: 560px; margin: 0 auto; color: var(--texte-doux); }
+
+  .offre { max-width: 520px; margin: 20px auto 60px; }
+  .carte-prix { background: var(--marine-2); border: 2px solid var(--orange); border-radius: 16px; padding: 44px 40px; text-align: center; box-shadow: 0 20px 50px rgba(249,115,22,.15); }
+  .carte-prix .nom { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-clair); margin-bottom: 14px; }
+  .carte-prix .prix { font-size: 64px; font-weight: 700; color: var(--orange); line-height: 1; }
+  .carte-prix .prix small { font-size: 18px; color: var(--texte-doux); font-weight: 600; }
+  .carte-prix .note { font-size: 14px; color: var(--texte-doux); margin: 10px 0 26px; }
+  .inclut { text-align: left; margin: 0 0 30px; padding: 0; list-style: none; }
+  .inclut li { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; font-size: 15px; line-height: 1.5; border-bottom: 1px solid rgba(203,213,225,.12); }
+  .inclut li:last-child { border-bottom: none; }
+  .coche { color: var(--orange); font-weight: 700; }
+
+  .faq { max-width: 680px; margin: 0 auto; padding: 20px 24px 80px; }
+  .faq h2 { text-align: center; font-size: 28px; text-transform: uppercase; margin-bottom: 30px; }
+  .q { background: var(--marine-2); border-radius: 12px; padding: 22px 26px; margin-bottom: 14px; }
+  .q h3 { font-size: 16px; color: var(--orange-clair); margin-bottom: 8px; }
+  .q p { font-size: 14px; line-height: 1.6; color: var(--texte-doux); }
+</style>

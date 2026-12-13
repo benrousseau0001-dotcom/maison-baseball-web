@@ -1,0 +1,180 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../components/Hero.astro';
+import CapsuleRows from '../components/CapsuleRows.astro';
+---
+
+<SiteLayout title="Vos capsules" member demo>
+  <Hero eyebrow={"Espace abonné"} title={"Vos 20 capsules"} description={"Bienvenue dans Maison Baseball. Vous regardez les capsules dans l'ordre que vous voulez, à votre rythme, autant de fois que vous voulez pendant votre accès."} />
+
+  <div class="espace">
+
+    <div class="capsules-zone">
+
+      <div class="bloc-section">
+        <div class="bloc-head">
+          <div class="bloc-num">1</div>
+          <div><h2>Accueil</h2></div>
+          <div class="bloc-badge">3 capsules</div>
+        </div>
+        <div class="materiel"><span>Matériel :</span><span class="puce">Aucun — la capsule 1 explique la liste</span><a href="/boutique/">Voir dans la boutique</a></div>
+        <CapsuleRows section={1} player />
+      </div>
+
+      <div class="bloc-section">
+        <div class="bloc-head">
+          <div class="bloc-num">2</div>
+          <div><h2>Lanceurs et lancers</h2></div>
+          <div class="bloc-badge">4 capsules</div>
+        </div>
+        <div class="materiel"><span>Matériel :</span><span class="puce">Balles</span><span class="puce">Craie</span><span class="puce">Cible de lancer</span><a href="/boutique/#lancer">Voir dans la boutique</a></div>
+        <CapsuleRows section={2} player />
+      </div>
+
+      <div class="bloc-section">
+        <div class="bloc-head">
+          <div class="bloc-num">3</div>
+          <div><h2>Frappe</h2></div>
+          <div class="bloc-badge">5 capsules</div>
+        </div>
+        <div class="materiel"><span>Matériel :</span><span class="puce">Bâton</span><span class="puce">Tee</span><span class="puce">Balles</span><a href="/boutique/#frappe">Voir dans la boutique</a></div>
+        <CapsuleRows section={3} player />
+      </div>
+
+      <div class="bloc-section">
+        <div class="bloc-head">
+          <div class="bloc-num">4</div>
+          <div><h2>Attraper</h2></div>
+          <div class="bloc-badge">7 capsules</div>
+        </div>
+        <div class="materiel"><span>Matériel :</span><span class="puce">Gant</span><span class="puce">Balles</span><span class="puce">Sac de balles trouées</span><a href="/boutique/#attraper">Voir dans la boutique</a></div>
+        <CapsuleRows section={4} player />
+      </div>
+
+      <div class="bloc-section">
+        <div class="bloc-head">
+          <div class="bloc-num">5</div>
+          <div><h2>Coordination et cardio</h2></div>
+          <div class="bloc-badge">1 capsule</div>
+        </div>
+        <div class="materiel"><span>Matériel :</span><span class="puce">Balle de tennis</span><span class="puce">Ballon</span><a href="/boutique/#coordination">Voir dans la boutique</a></div>
+        <CapsuleRows section={5} player />
+      </div>
+
+    </div>
+
+    <div class="colonne-lecture">
+
+      <div class="acces-bloc acces">
+        <div class="info"><strong style="color:var(--vert)">Accès actif</strong> · <b>90 jours</b> — expire le <b>14 février 2027</b> · sans renouvellement automatique</div>
+        <div class="acces-ligne">
+          <div class="info"><b id="acces-nb">1</b> / 20 capsules commencées</div>
+          <div class="barre-fond"><div class="barre" id="acces-barre"></div></div>
+        </div>
+      </div>
+
+      <div class="ecran">
+        <div class="duree-lecture" id="lecteur-duree">4:12</div>
+        <div class="play" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="titre-lecture">
+          <h2 id="lecteur-titre" tabindex="-1">Bienvenue dans Maison Baseball — la formation et le matériel</h2>
+          <p id="lecteur-num">Capsule 1 · Section 1 — Accueil</p>
+        </div>
+      </div>
+      <div class="controles">
+        <span id="temps-courant">0:00</span>
+        <div class="piste"></div>
+        <span id="temps-total">4:12</span>
+      </div>
+      <div class="actions-lecteur">
+        <button type="button" class="lien-reset" id="reset-demo">Réinitialiser la démo</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <p class="note-membre">Chaque capsule rappelle le matériel nécessaire au début de la vidéo. Une question sur un exercice ? L'IA de Maison Baseball répond en tout temps. — Démo : les durées sont des exemples, le lecteur est un aperçu et la progression se sauvegarde dans ce navigateur.</p>
+</SiteLayout>
+
+<script>
+  import '../scripts/capsules.js';
+</script>
+
+
+<style is:global>
+
+  h1, h2, h3, .prix { font-family: var(--font-title); letter-spacing: .5px; }
+
+  .hero { text-align: center; padding: 30px 24px 16px; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .hero h1 { font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 8px; }
+  .hero p:not(.eyebrow) { font-size: 14px; line-height: 1.55; max-width: 540px; margin: 0 auto; color: var(--texte-doux); }
+
+  /* ===== Espace deux colonnes : capsules à gauche, lecteur à droite ===== */
+  .espace { max-width: 1400px; margin: 0 auto; padding: 0 20px 60px; display: grid; grid-template-columns: 350px 1fr; grid-template-areas: "liste lecture"; gap: 26px; align-items: start; }
+
+  /* ---- Colonne gauche : liste des capsules (compacte) ---- */
+  .capsules-zone { grid-area: liste; padding-top: 4px; }
+
+  .bloc-section { margin-bottom: 18px; }
+  .bloc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .bloc-num { width: 24px; height: 24px; border-radius: 7px; background: var(--marine-2); color: var(--orange); display: flex; align-items: center; justify-content: center; font-family: var(--font-title); font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .bloc-head h2 { font-size: 13px; text-transform: uppercase; }
+  .bloc-badge { margin-left: auto; font-size: 9px; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; color: var(--texte-doux); border: 1px solid var(--marine-2); border-radius: var(--radius-pill); padding: 2px 8px; }
+  .materiel { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 8px 32px; font-size: 10px; color: var(--texte-doux); }
+  .materiel .puce { background: var(--marine-2); border-radius: var(--radius-pill); padding: 2px 8px; }
+  .materiel a { color: var(--orange-clair); font-weight: 600; text-decoration: none; }
+
+  .ligne-capsule { display: flex; align-items: center; gap: 9px; background: var(--marine-2); border: 1px solid var(--border-card); border-radius: 9px; padding: 7px 9px; margin-bottom: 5px; cursor: pointer; transition: border-color .15s ease; }
+  .ligne-capsule:hover { border-color: var(--orange); }
+  .ligne-capsule.active { border-color: var(--orange); }
+  .mini-play { width: 28px; height: 28px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .mini-play svg { color: var(--marine); margin-left: 1px; }
+  .ligne-capsule .txt { flex: 1; min-width: 0; }
+  .ligne-capsule .titre-capsule { font-size: 12px; line-height: 1.3; margin-bottom: 2px; }
+  .ligne-capsule .num { font-size: 9px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--texte-doux); }
+
+  /* Crochet : marquer comme vue directement sur la capsule */
+  .verif { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid rgba(203,213,225,.35); background: transparent; color: var(--texte-doux); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; padding: 0; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+  .verif:hover { border-color: var(--vert); color: var(--vert); }
+  .verif.vue { background: var(--vert); border-color: var(--vert); color: var(--marine); }
+
+  /* ---- Colonne droite : lecteur + accès (fixé à l'écran) ---- */
+  .colonne-lecture { grid-area: lecture; position: sticky; top: 86px; }
+  .acces-bloc { background: var(--marine-2); border: 1px solid var(--border-card); border-radius: var(--radius-card); padding: 16px 22px; margin-bottom: 16px; }
+  .acces .info { font-size: 13px; color: var(--texte-doux); }
+  .acces .info b { color: var(--white); }
+  .acces-ligne { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .acces .barre-fond { width: 220px; max-width: 100%; height: 9px; background: var(--surface-dark); border-radius: var(--radius-pill); overflow: hidden; }
+  .acces .barre { width: 5%; height: 100%; background: var(--orange); border-radius: var(--radius-pill); }
+
+  .ecran { position: relative; background: var(--player-dark); border: 1px solid var(--marine-2); border-radius: 16px; aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; overflow: hidden; }
+  .ecran::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(27,58,92,.18) 0 14px, transparent 14px 28px); }
+  .ecran .play { width: 78px; height: 78px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+  .ecran .play svg { color: var(--marine); margin-left: 5px; }
+  .ecran .titre-lecture { position: relative; text-align: center; padding: 0 24px; }
+  .ecran .titre-lecture h2 { font-size: 19px; text-transform: uppercase; }
+  .ecran .titre-lecture p { font-size: 12px; color: var(--texte-doux); margin-top: 6px; }
+  .ecran .duree-lecture { position: absolute; right: 14px; top: 12px; font-size: 12px; font-weight: 600; color: var(--texte-doux); background: rgba(10,21,32,.7); padding: 4px 10px; border-radius: 8px; }
+  .controles { display: flex; align-items: center; gap: 14px; margin-top: 10px; font-size: 11px; color: var(--texte-doux); }
+  .controles .piste { flex: 1; height: 6px; background: var(--marine-2); border-radius: var(--radius-pill); position: relative; }
+  .controles .piste::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 0%; background: var(--orange); border-radius: var(--radius-pill); }
+
+  .actions-lecteur { display: flex; justify-content: center; align-items: center; margin-top: 10px; }
+  .lien-reset { font-size: 10px; color: var(--texte-doux); text-decoration: underline; cursor: pointer; opacity: .7; }
+  .lien-reset:hover { opacity: 1; color: var(--white); }
+
+  .note-membre { text-align: center; font-size: 13px; color: var(--texte-doux); max-width: 620px; margin: 0 auto; padding: 0 24px 60px; line-height: 1.6; }
+
+  @media (max-width: 900px) {
+
+    .espace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lecture" "liste"; }
+    .colonne-lecture { position: static; }
+  }
+
+  .lien-reset { border: 1px solid var(--texte-doux); border-radius: var(--radius-button); background: transparent; padding: 8px 12px; text-decoration: none; }
+  .ecran .play { cursor: default; }
+  .ecran { min-height: 200px; }
+  #lecteur-titre { scroll-margin-top: 130px; }
+</style>

@@ -1,0 +1,161 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../components/Hero.astro';
+import CallToAction from '../components/CallToAction.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+---
+
+<SiteLayout title="Contact">
+  <Hero eyebrow={"Contact"} title={"Une question ? Écrivez-nous"} description={"Que ce soit pour la formation, la boutique ou un souci technique, on vous répond le plus vite possible."} />
+
+  <div class="contact">
+    <div class="carte">
+      <h2>Nous joindre</h2>
+      <div class="moyen">
+        <div class="icone">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </div>
+        <div>
+          <h3>Par courriel</h3>
+          <p><a href="mailto:info@maisonbaseball.ca">info@maisonbaseball.ca</a><br>À valider : nom de domaine et adresse à confirmer.</p>
+        </div>
+      </div>
+      <div class="moyen">
+        <div class="icone">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div>
+          <h3>Délai de réponse</h3>
+          <p>Nous répondons habituellement en <strong>24 à 48 heures</strong>, du lundi au vendredi.</p>
+        </div>
+      </div>
+      <div class="delai">
+        <p><strong>Déjà abonné ?</strong> Utilisez le même courriel que votre compte pour accélérer le traitement de votre demande.</p>
+      </div>
+    </div>
+
+    <div class="carte formulaire">
+      <h2>Formulaire de contact</h2>
+      <form>
+        <div class="champ rangée">
+          <div>
+            <label for="prenom">Prénom</label>
+            <input disabled type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+          </div>
+          <div>
+            <label for="nom">Nom</label>
+            <input disabled type="text" id="nom" name="nom" placeholder="Votre nom" required>
+          </div>
+        </div>
+        <div class="champ">
+          <label for="courriel">Courriel</label>
+          <input disabled type="email" id="courriel" name="courriel" placeholder="vous@exemple.com" required>
+        </div>
+        <div class="champ">
+          <label for="sujet">Sujet</label>
+          <select disabled id="sujet" name="sujet" required>
+            <option value="" disabled selected>Choisir un sujet</option>
+            <option>Question sur la formation</option>
+            <option>Commande dans la boutique</option>
+            <option>Abonnement et paiement</option>
+            <option>Problème technique</option>
+            <option>Autre demande</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="message">Message</label>
+          <textarea disabled id="message" name="message" placeholder="Décrivez votre question ou votre besoin..." required></textarea>
+        </div>
+        <button type="button" class="btn btn-orange" disabled>Envoyer le message</button>
+        <p class="note-form">Le formulaire n’est pas connecté. Utilisez le lien courriel ci-contre.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="faq">
+    <h2>Peut-être déjà répondu ?</h2>
+    <p class="intro">Les questions les plus fréquentes, en bref. La page FAQ complète est à construire si les questions reviennent.</p>
+    <details class="q">
+      <summary>Comment accède-t-on aux capsules après l'abonnement ?</summary>
+      <p>Un compte personnel est créé lors de l'abonnement. Vous vous connectez ensuite pour visionner les capsules, à votre rythme, autant de fois que vous voulez pendant la durée de l'accès.</p>
+    </details>
+    <details class="q">
+      <summary>Peut-on payer sans carte de crédit ?</summary>
+      <p>Le mode de paiement exact reste à confirmer avec la plateforme choisie. Carte de crédit et paiement en ligne seront disponibles ; écrivez-nous si vous avez une contrainte particulière.</p>
+    </details>
+    <details class="q">
+      <summary>J'ai commandé un article de la boutique, quand vais-je le recevoir ?</summary>
+      <p>Les délais de livraison dépendent de la boutique en ligne retenue sur Wix. Vous recevez un courriel de confirmation dès la commande, puis un suivi d'expédition.</p>
+    </details>
+    <details class="q">
+      <summary>Je bloque sur une capsule, puis-je avoir de l'aide ?</summary>
+      <p>Oui. L'abonnement inclut un accompagnement par IA pour vos questions sur les exercices, et vous pouvez aussi nous écrire via ce formulaire.</p>
+    </details>
+    <div class="lien-faq"><ButtonLink class="btn btn-contour" href="/formation/">Voir la formation</ButtonLink></div>
+  </div>
+
+  <CallToAction class="cta-fin">
+    <h2 style="font-size:26px; text-transform:uppercase;">Pas besoin d'un terrain pour progresser.</h2>
+    <p style="color:var(--texte-doux); margin:10px 0 24px;">Commencez dès aujourd'hui, chez vous.</p>
+    <ButtonLink class="btn btn-orange" href="/abonnement/">Je m'abonne - 60 $ / 90 jours</ButtonLink>
+  </CallToAction>
+</SiteLayout>
+
+<style is:global>
+
+  h1, h2, h3, h4 { font-family: var(--font-title); letter-spacing: .5px; }
+
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+  .btn { display: inline-block; padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1.6px; }
+  .btn-orange { background: var(--orange); color: var(--marine); }
+  .btn-contour { border: 1px solid var(--orange); color: var(--orange-clair); background: transparent; }
+
+  .hero { text-align: center; padding: 70px 24px 50px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 14px; }
+  .hero p:not(.eyebrow) { font-size: 17px; line-height: 1.6; max-width: 580px; margin: 0 auto; color: var(--texte-doux); }
+
+  /* Grille contact : infos + formulaire */
+  .contact { max-width: 960px; margin: 0 auto 70px; padding: 0 24px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; align-items: start; }
+  .carte { background: var(--marine-2); border: 1px solid var(--border-card); border-radius: var(--radius-card); padding: 32px 28px; }
+  .carte h2 { font-size: 20px; text-transform: uppercase; margin-bottom: 20px; }
+  .moyen { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 22px; }
+  .moyen .icone { color: var(--orange); flex-shrink: 0; margin-top: 2px; }
+  .moyen h3 { font-size: 14px; text-transform: uppercase; margin-bottom: 6px; }
+  .moyen p { font-size: 13px; line-height: 1.6; color: var(--texte-doux); }
+  .moyen p a { color: var(--orange-clair); text-decoration: none; }
+  .moyen p a:hover { text-decoration: underline; }
+  .delai { border-top: 1px solid var(--border-card); padding-top: 18px; margin-top: 6px; }
+  .delai p { font-size: 13px; line-height: 1.6; color: var(--texte-doux); }
+  .delai strong { color: var(--white); }
+
+  .formulaire .champ { margin-bottom: 18px; }
+  .formulaire label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--texte-doux); margin-bottom: 8px; }
+  .formulaire input, .formulaire select, .formulaire textarea {
+    width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid rgba(203,213,225,.25);
+    background: rgba(13,27,42,.55); color: var(--white); font-family: inherit; font-size: 14px;
+  }
+  .formulaire input::placeholder, .formulaire textarea::placeholder { color: rgba(203,213,225,.45); }
+  .formulaire input:focus, .formulaire select:focus, .formulaire textarea:focus { outline: none; border-color: var(--orange); }
+  .formulaire textarea { min-height: 130px; resize: vertical; }
+  .formulaire .rangée { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .formulaire .btn { width: 100%; }
+  .note-form { font-size: 12px; line-height: 1.6; color: var(--texte-doux); margin-top: 14px; text-align: center; }
+
+  /* FAQ rapide */
+  .faq { max-width: 720px; margin: 0 auto 70px; padding: 0 24px; }
+  .faq h2 { text-align: center; font-size: 26px; text-transform: uppercase; margin-bottom: 12px; }
+  .faq > p.intro { text-align: center; font-size: 15px; color: var(--texte-doux); margin-bottom: 30px; }
+  details.q { background: var(--marine-2); border: 1px solid var(--border-card); border-radius: 12px; margin-bottom: 12px; padding: 18px 22px; }
+  details.q summary { font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; position: relative; padding-right: 28px; }
+  details.q summary::-webkit-details-marker { display: none; }
+  details.q summary::after { content: '+'; position: absolute; right: 0; top: -2px; font-family: var(--font-title); font-size: 22px; color: var(--orange); }
+  details.q[open] summary::after { content: '–'; }
+  details.q p { font-size: 13px; line-height: 1.7; color: var(--texte-doux); margin-top: 12px; }
+  .lien-faq { text-align: center; margin-top: 24px; }
+
+  @media (max-width: 720px) {
+
+    .contact { grid-template-columns: 1fr; }
+    .formulaire .rangée { grid-template-columns: 1fr; }
+  }
+</style>

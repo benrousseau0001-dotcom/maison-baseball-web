@@ -1,0 +1,165 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../components/Hero.astro';
+import CallToAction from '../components/CallToAction.astro';
+import CapsuleRows from '../components/CapsuleRows.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+---
+
+<SiteLayout title="La formation">
+  <div class="brand-block">
+    <div class="brand-title"><span class="blanc">Home</span> <span class="orange">Run</span></div>
+    <div class="brand-tagline">
+      <span class="barre"></span>
+      <span>Baseball à domicile</span>
+      <span class="barre"></span>
+    </div>
+    <div class="brand-slogan">Pas besoin d'un terrain pour progresser.</div>
+  </div>
+
+  <Hero eyebrow={"La formation"} title={"20 capsules pour progresser chez vous, même l'hiver"} description={"Un programme complet en 5 sections : frapper, lancer, attraper, se déplacer et comprendre le jeu. Vous regardez une capsule, vous essayez à votre rythme, et vous revenez sur les exercices quand vous voulez."}>
+    <Fragment slot="decoration"><div class="streak s1"></div><div class="streak s2"></div><div class="streak s3"></div></Fragment>
+    <ButtonLink class="btn btn-orange" href="/tarifs/">Commencer maintenant</ButtonLink>
+    &nbsp;&nbsp;
+    <ButtonLink class="btn btn-ligne" href="/tarifs/">Voir les tarifs</ButtonLink>
+    <div class="stats">
+      <div class="stat"><div class="chiffre">20</div><div class="desc">capsules vidéo</div></div>
+      <div class="stat"><div class="chiffre">5</div><div class="desc">sections</div></div>
+      <div class="stat"><div class="chiffre">8–13</div><div class="desc">ans</div></div>
+    </div>
+  </Hero>
+
+  <div class="formation">
+
+    <div class="bloc-section">
+      <div class="bloc-head">
+        <div class="bloc-num">1</div>
+        <div class="bloc-titre"><h2>Accueil</h2></div>
+        <div class="bloc-badge">3 capsules</div>
+      </div>
+      <p class="bloc-desc">Le point de départ : la présentation de la formation, le matériel nécessaire et les positions sur le terrain.</p>
+      <div class="capsules">
+        <CapsuleRows section={1} />
+      </div>
+    </div>
+
+    <div class="bloc-section">
+      <div class="bloc-head">
+        <div class="bloc-num">2</div>
+        <div class="bloc-titre"><h2>Lanceurs et lancers</h2></div>
+        <div class="bloc-badge">4 capsules</div>
+      </div>
+      <p class="bloc-desc">Les prises, le mouvement du lanceur et la technique de lancer des joueurs de défense.</p>
+      <div class="capsules">
+        <CapsuleRows section={2} />
+      </div>
+    </div>
+
+    <div class="bloc-section">
+      <div class="bloc-head">
+        <div class="bloc-num">3</div>
+        <div class="bloc-titre"><h2>Frappe</h2></div>
+        <div class="bloc-badge">5 capsules</div>
+      </div>
+      <p class="bloc-desc">De la prise du bâton jusqu'au départ des coureurs : tout pour bien frapper.</p>
+      <div class="capsules">
+        <CapsuleRows section={3} />
+      </div>
+    </div>
+
+    <div class="bloc-section">
+      <div class="bloc-head">
+        <div class="bloc-num">4</div>
+        <div class="bloc-titre"><h2>Attraper</h2></div>
+        <div class="bloc-badge">7 capsules</div>
+      </div>
+      <p class="bloc-desc">La plus grande section : balles en hauteur, au sol, en rebond, et le jeu du receveur et du premier but.</p>
+      <div class="capsules">
+        <CapsuleRows section={4} />
+      </div>
+    </div>
+
+    <div class="bloc-section">
+      <div class="bloc-head">
+        <div class="bloc-num">5</div>
+        <div class="bloc-titre"><h2>Coordination et cardio</h2></div>
+        <div class="bloc-badge">1 capsule</div>
+      </div>
+      <p class="bloc-desc">Rapidité des pieds, coordination et cardio : le parcours qui fait bouger tout le corps.</p>
+      <div class="capsules">
+        <CapsuleRows section={5} />
+      </div>
+    </div>
+
+  </div>
+
+  <CallToAction class="cta">
+    <p class="eyebrow">Prêt à commencer ?</p>
+    <h2>Toutes les capsules, un seul accès</h2>
+    <p style="color:var(--texte-doux); max-width:560px; margin:0 auto;">Vous regardez les capsules dans l'ordre que vous voulez, à votre rythme, autant de fois que vous voulez pendant votre accès.</p>
+    <div class="prix">60 $ <small>CA / 90 jours</small></div>
+    <ButtonLink class="btn btn-orange" href="/abonnement/">Je m'abonne</ButtonLink>
+  </CallToAction>
+</SiteLayout>
+
+<style is:global>
+
+  h1, h2, h3, h4, .price { font-family: var(--font-title); letter-spacing: .5px; }
+
+  /* ===== Palette B · Nuit de match ===== */
+
+  /* ===== Navigation ===== */
+
+  /* ===== Bloc logo (inspiré du logo officiel) ===== */
+  .brand-block { text-align: center; padding: 60px 20px 10px; position: relative; }
+  .brand-title { font-size: clamp(48px, 9vw, 96px); font-weight: 700; font-style: italic; text-transform: uppercase; line-height: 1; letter-spacing: 2px; }
+  .brand-title .blanc { color: var(--white); text-shadow: 3px 3px 0 rgba(0,0,0,.35); }
+  .brand-title .orange { color: var(--orange); text-shadow: 3px 3px 0 rgba(0,0,0,.35); }
+  .brand-tagline { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; }
+  .brand-tagline .barre { width: 70px; height: 6px; background: var(--orange); transform: skewX(-20deg); }
+  .brand-tagline span { font-size: clamp(14px, 2.4vw, 22px); font-weight: 700; letter-spacing: 6px; text-transform: uppercase; color: #E2E8F0; }
+  .brand-slogan { margin-top: 10px; font-size: clamp(14px, 2vw, 19px); font-style: italic; color: var(--texte-doux); }
+
+  /* ===== Hero ===== */
+  .hero { text-align: center; padding: 40px 24px 70px; position: relative; overflow: hidden; }
+  .streak { position: absolute; background: linear-gradient(90deg, transparent, var(--orange), transparent); height: 4px; transform: skewX(-30deg); opacity: .5; border-radius: 4px; }
+  .streak.s1 { width: 260px; top: 30px; left: -40px; }
+  .streak.s2 { width: 180px; top: 60px; right: -20px; opacity: .35; }
+  .streak.s3 { width: 320px; bottom: 20px; left: 10%; opacity: .25; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); max-width: 720px; margin: 0 auto 16px; }
+  .hero p:not(.eyebrow) { font-size: 17px; line-height: 1.6; max-width: 620px; margin: 0 auto 30px; color: var(--texte-doux); }
+  .btn { display: inline-block; padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1.6px; }
+  .btn-orange { background: var(--orange); color: var(--marine); }
+  .btn-ligne { background: transparent; color: var(--white); border: 2px solid var(--orange-clair); }
+  .stats { display: flex; justify-content: center; gap: 40px; margin-top: 40px; flex-wrap: wrap; }
+  .stat .chiffre { font-family: var(--font-title); font-size: 34px; font-weight: 700; color: var(--orange); }
+  .stat .desc { font-size: 13px; color: var(--texte-doux); text-transform: uppercase; letter-spacing: 1.5px; }
+
+  /* ===== Sections de formation ===== */
+  .formation { max-width: 980px; margin: 0 auto; padding: 20px 24px 60px; }
+  .bloc-section { background: var(--marine-2); border-radius: var(--radius-card); padding: 34px 36px; margin-bottom: 28px; border-left: 5px solid var(--orange); }
+  .bloc-head { display: flex; align-items: center; gap: 20px; margin-bottom: 10px; }
+  .bloc-num { font-family: var(--font-title); font-size: 54px; font-weight: 700; color: transparent; -webkit-text-stroke: 2px var(--orange); line-height: 1; }
+  .bloc-titre h2 { font-size: 26px; text-transform: uppercase; letter-spacing: 1px; }
+  .bloc-badge { margin-left: auto; background: var(--orange); color: var(--marine); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 6px 14px; border-radius: var(--radius-pill); white-space: nowrap; }
+  .bloc-desc { color: var(--texte-doux); font-size: 15px; line-height: 1.6; margin-bottom: 22px; max-width: 640px; }
+  .capsules { display: flex; flex-direction: column; gap: 10px; }
+  .capsule { display: flex; align-items: center; gap: 16px; background: rgba(13,27,42,.55); border: 1px solid rgba(249,115,22,.25); border-radius: 10px; padding: 14px 18px; }
+  .capsule-num { font-family: var(--font-title); font-weight: 700; font-size: 15px; color: var(--orange); background: rgba(249,115,22,.14); border: 1px solid rgba(249,115,22,.4); min-width: 44px; text-align: center; padding: 5px 0; border-radius: 8px; }
+  .capsule-titre { font-size: 15px; font-weight: 600; }
+  .capsule-duree { display: none; }
+
+  /* ===== Bande CTA ===== */
+
+  .cta h2 { font-size: 30px; margin-bottom: 10px; text-transform: uppercase; }
+  .cta .prix { font-family: var(--font-title); font-size: 48px; font-weight: 700; color: var(--orange); margin: 18px 0 26px; }
+  .cta .prix small { font-size: 17px; color: var(--texte-doux); font-weight: 600; }
+
+  @media (max-width: 720px) {
+
+    .bloc-head { flex-wrap: wrap; }
+    .bloc-badge { margin-left: 0; }
+    .capsule-duree { display: none; }
+  }
+</style>

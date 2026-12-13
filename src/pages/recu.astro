@@ -1,0 +1,103 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<SiteLayout title="Reçu d’achat" member demo>
+  <Hero eyebrow={"Mon compte"} title={"Reçu d'achat"} description={"Votre preuve de paiement pour l'accès de 90 jours à la formation Maison Baseball."} />
+
+  <div class="recu-wrap">
+    <div class="recu-carte">
+
+      <div class="bandeau">
+        <div class="num">Reçu <b>HR-2026-0001</b> · émis le 16 novembre 2026<br><span class="detail" style="color:var(--texte-doux);">Démo — dans Wix, Wix Payments émet les reçus automatiquement.</span></div>
+        <span class="badge">Payé</span>
+      </div>
+
+      <div class="ligne">
+        <span class="libelle">Accès 90 jours — 20 capsules<div class="detail">Formation Maison Baseball, baseball à domicile · 8–13 ans</div></span>
+        <span class="valeur">60,00 $</span>
+      </div>
+      <div class="ligne">
+        <span class="libelle">TPS (5 %)</span>
+        <span class="valeur">3,00 $</span>
+      </div>
+      <div class="ligne">
+        <span class="libelle">TVQ (9,975 %)</span>
+        <span class="valeur">5,99 $</span>
+      </div>
+      <div class="ligne total">
+        <span class="libelle">Total payé</span>
+        <span class="valeur">68,99 $</span>
+      </div>
+
+      <div class="carte-paiement">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Paiement par carte <b style="color:#fff;">•••• •••• •••• 4242</b> — traité le 16 novembre 2026 · Marc Tremblay <span style="opacity:.6;">(démo)</span></span>
+      </div>
+
+      <div class="ligne" style="border-bottom:none; margin-top:14px;">
+        <span class="libelle">Accès actif jusqu'au</span>
+        <span class="valeur">14 février 2027 · sans renouvellement automatique</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-orange" type="button" id="imprimer-recu">Imprimer / Enregistrer en PDF</button>
+        <a href="/compte/" class="btn btn-contour">Retour à Mon compte</a>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="note-membre">Démo : ce reçu est un exemple. Dans Wix, chaque paiement génère automatiquement une facture dans l'espace membre du parent, avec le même genre de détail.</p>
+</SiteLayout>
+
+<script>
+  document.getElementById('imprimer-recu')?.addEventListener('click', () => window.print());
+</script>
+
+<style is:global>
+
+  h1, h2, h3 { font-family: var(--font-title); letter-spacing: .5px; }
+
+  .hero { text-align: center; padding: 34px 24px 14px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 10px; }
+  .hero p:not(.eyebrow) { font-size: 14px; line-height: 1.6; max-width: 560px; margin: 0 auto; color: var(--texte-doux); }
+
+  .recu-wrap { max-width: 640px; margin: 0 auto; padding: 12px 24px 50px; }
+  .recu-carte { background: var(--marine-2); border: 1px solid var(--border-card); border-radius: var(--radius-card); padding: 28px; }
+  .recu-carte .bandeau { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border-card); margin-bottom: 18px; }
+  .recu-carte .num { font-size: 12px; color: var(--texte-doux); }
+  .recu-carte .num b { color: var(--white); }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; border-radius: var(--radius-pill); padding: 4px 10px; color: var(--vert); border: 1px solid rgba(52,211,153,.45); }
+
+  .ligne { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(203,213,225,.1); font-size: 13px; }
+  .ligne .libelle { color: var(--texte-doux); }
+  .ligne .valeur { font-weight: 600; text-align: right; }
+  .ligne .detail { font-size: 11px; color: var(--texte-doux); font-weight: 400; }
+
+  .ligne.total { border-bottom: none; border-top: 2px solid var(--orange); margin-top: 8px; padding-top: 14px; }
+  .ligne.total .libelle { color: var(--white); font-weight: 700; }
+  .ligne.total .valeur { font-family: var(--font-title); font-size: 22px; color: var(--orange-clair); }
+
+  .carte-paiement { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 14px; background: var(--surface-dark); border-radius: 10px; font-size: 12px; color: var(--texte-doux); }
+  .carte-paiement svg { flex-shrink: 0; }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-block; font-family: var(--font-body); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; padding: 11px 20px; border-radius: var(--radius-pill); text-decoration: none; text-align: center; cursor: pointer; border: none; }
+  .btn-orange { background: var(--orange); color: var(--marine); }
+  .btn-orange:hover { background: var(--orange-clair); }
+  .btn-contour { background: transparent; border: 1px solid var(--marine-2); color: var(--texte-doux); }
+  .btn-contour:hover { border-color: var(--orange-clair); color: var(--white); }
+
+  .note-membre { text-align: center; font-size: 12px; color: var(--texte-doux); max-width: 620px; margin: 0 auto; padding: 0 24px 50px; line-height: 1.6; }
+
+  @media print {
+
+    header.site, nav.menu, .hero, .actions, .note-membre, footer.site, .btn { display: none !important; }
+    .recu-carte { background: var(--white); border-color: #ccc; }
+    .recu-carte .num, .ligne .libelle, .ligne .detail, .carte-paiement { color: #555; }
+    .ligne.total .valeur { color: #c2410c; }
+  }
+</style>

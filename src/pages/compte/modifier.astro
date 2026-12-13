@@ -1,0 +1,141 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Hero from '../../components/Hero.astro';
+---
+
+<SiteLayout title="Modifier mes informations" member demo>
+  <Hero eyebrow={"Mon compte"} title={"Modifier mes informations"} description={"Changez vos coordonnées ou celles du joueur. L'adresse courriel reste celle avec laquelle vous vous connectez."} />
+
+  <div class="form-wrap">
+    <form class="carte" id="form-modifier" novalidate autocomplete="off">
+
+      <h2>Vos coordonnées</h2>
+      <p class="sous">Le compte appartient au parent qui a payé l'accès.</p>
+
+      <div class="champ" id="champ-parent">
+        <label for="f-parent">Nom du parent</label>
+        <input type="text" id="f-parent" >
+        <div class="erreur">Entrez le nom du parent.</div>
+      </div>
+
+      <div class="champ" id="champ-courriel">
+        <label for="f-courriel">Courriel de connexion</label>
+        <input type="email" id="f-courriel" >
+        <div class="erreur">Entrez une adresse courriel valide (exemple : nom@exemple.ca).</div>
+      </div>
+
+      <div class="separateur"></div>
+
+      <h2>Le joueur</h2>
+      <p class="sous">Le prénom apparaît dans votre progression.</p>
+
+      <div class="champ" id="champ-joueur">
+        <label for="f-joueur">Prénom du joueur</label>
+        <input type="text" id="f-joueur" >
+        <div class="erreur">Entrez le prénom du joueur.</div>
+      </div>
+
+      <div class="champ" id="champ-age">
+        <label for="f-age">Âge du joueur</label>
+        <input type="number" id="f-age" min="5" max="18">
+        <div class="erreur">La formation s'adresse aux 8 à 13 ans. Entrez un âge entre 5 et 18.</div>
+      </div>
+
+      <div class="separateur"></div>
+
+      <h2>Mot de passe</h2>
+      <p class="sous">La modification du mot de passe sera disponible avec un vrai compte.</p>
+
+      <div class="champ" id="champ-mdp">
+        <label for="f-mdp">Nouveau mot de passe</label>
+        <input disabled type="password" id="f-mdp" autocomplete="new-password" placeholder="8 caractères minimum">
+        <div class="erreur">Le mot de passe doit compter au moins 8 caractères.</div>
+      </div>
+
+      <div class="champ" id="champ-mdp2">
+        <label for="f-mdp2">Confirmer le nouveau mot de passe</label>
+        <input disabled type="password" id="f-mdp2" autocomplete="new-password">
+        <div class="erreur">Les deux mots de passe ne sont pas identiques.</div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-orange">Enregistrer les modifications</button>
+        <a href="/compte/" class="btn btn-contour">Annuler</a>
+      </div>
+
+    </form>
+  </div>
+
+  <p class="note-membre">Démo : les modifications sont enregistrées dans ce navigateur et s'affichent sur la page Mon compte. Dans Wix, l'espace membre gère ces champs et la sécurité du mot de passe automatiquement.</p>
+</SiteLayout>
+
+<script is:inline>
+  const CLE = 'hr_compte_infos';
+  const defaut = { parent: 'Marc Tremblay', courriel: 'marc@exemple.ca', joueur: 'Nathan', age: '12' };
+  let infos = Object.assign({}, defaut);
+  try { Object.assign(infos, JSON.parse(localStorage.getItem(CLE)) || {}); } catch (e) {}
+
+  // Préremplissage avec les valeurs actuelles
+  document.getElementById('f-parent').value = infos.parent;
+  document.getElementById('f-courriel').value = infos.courriel;
+  document.getElementById('f-joueur').value = infos.joueur;
+  document.getElementById('f-age').value = infos.age;
+
+  function invalide(id, condition) {
+    const champ = document.getElementById(id);
+    champ.classList.toggle('invalide', condition);
+    return condition;
+  }
+
+  document.getElementById('form-modifier').addEventListener('submit', e => {
+    e.preventDefault();
+    const parent = document.getElementById('f-parent').value.trim();
+    const courriel = document.getElementById('f-courriel').value.trim();
+    const joueur = document.getElementById('f-joueur').value.trim();
+    const age = document.getElementById('f-age').value.trim();
+
+    let erreur = false;
+    erreur = invalide('champ-parent', parent === '') || erreur;
+    erreur = invalide('champ-courriel', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(courriel)) || erreur;
+    erreur = invalide('champ-joueur', joueur === '') || erreur;
+    erreur = invalide('champ-age', age === '' || Number(age) < 5 || Number(age) > 18) || erreur;
+    if (erreur) return;
+
+    localStorage.setItem(CLE, JSON.stringify({ parent, courriel, joueur, age }));
+    window.location.href = '/compte/?maj=1';
+  });
+</script>
+
+<style is:global>
+
+  h1, h2, h3 { font-family: var(--font-title); letter-spacing: .5px; }
+
+  .hero { text-align: center; padding: 34px 24px 14px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 10px; }
+  .hero p:not(.eyebrow) { font-size: 14px; line-height: 1.6; max-width: 560px; margin: 0 auto; color: var(--texte-doux); }
+
+  .form-wrap { max-width: 560px; margin: 0 auto; padding: 12px 24px 50px; }
+  .carte { background: var(--marine-2); border: 1px solid var(--border-card); border-radius: var(--radius-card); padding: 24px; }
+  .carte h2 { font-size: 14px; text-transform: uppercase; margin-bottom: 4px; }
+  .carte .sous { font-size: 12px; color: var(--texte-doux); margin-bottom: 18px; }
+
+  .champ { margin-bottom: 16px; }
+  .champ label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--texte-doux); margin-bottom: 6px; }
+  .champ input { width: 100%; background: var(--surface-dark); border: 1px solid var(--marine-2); border-radius: 10px; padding: 11px 14px; font-family: var(--font-body); font-size: 14px; color: var(--white); outline: none; }
+  .champ input:focus { border-color: var(--orange); }
+  .champ .aide { font-size: 11px; color: var(--texte-doux); margin-top: 5px; }
+  .champ .erreur { font-size: 11px; color: var(--rouge); margin-top: 5px; display: none; }
+  .champ.invalide .erreur { display: block; }
+  .champ.invalide input { border-color: var(--rouge); }
+  .separateur { height: 1px; background: rgba(203,213,225,.12); margin: 20px 0 18px; }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-block; font-family: var(--font-body); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; padding: 11px 20px; border-radius: var(--radius-pill); text-decoration: none; text-align: center; cursor: pointer; border: none; }
+  .btn-orange { background: var(--orange); color: var(--marine); }
+  .btn-orange:hover { background: var(--orange-clair); }
+  .btn-contour { background: transparent; border: 1px solid var(--marine-2); color: var(--texte-doux); }
+  .btn-contour:hover { border-color: var(--orange-clair); color: var(--white); }
+
+  .note-membre { text-align: center; font-size: 12px; color: var(--texte-doux); max-width: 620px; margin: 0 auto; padding: 0 24px 50px; line-height: 1.6; }
+</style>

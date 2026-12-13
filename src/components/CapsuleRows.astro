@@ -1,0 +1,34 @@
+---
+import { sections } from '../data/programme.js';
+
+interface Props {
+  section: number;
+  player?: boolean;
+}
+const { section, player = false } = Astro.props;
+const group = sections[section - 1];
+---
+
+{group.capsules.map(({ number, title, duration }) => player ? (
+  <div class="ligne-capsule" data-num={number} data-duree={duration} data-section={`${section} — ${group.title}`}>
+    <button class="choisir-capsule" type="button" aria-pressed={number === 1}>
+      <span class="mini-play"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
+      <span class="txt"><span class="titre-capsule">{title}</span><span class="num">Capsule {number} · {duration}</span></span>
+    </button>
+    <button class="verif" type="button" aria-label={`Marquer la capsule ${number} comme vue`} aria-pressed="false">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+    </button>
+  </div>
+) : (
+  <div class="capsule">
+    <div class="capsule-num">{String(number).padStart(2, '0')}</div>
+    <div class="capsule-titre">{title}</div>
+    <div class="capsule-duree">Capsule {number}</div>
+  </div>
+))}
+
+<style>
+  .choisir-capsule { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+  .titre-capsule { display: block; font-size: 13px; font-weight: 700; }
+  .num { display: block; }
+</style>

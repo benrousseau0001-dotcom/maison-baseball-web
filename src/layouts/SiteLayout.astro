@@ -1,0 +1,37 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  member?: boolean;
+  demo?: boolean;
+}
+
+const { title, member = false, demo = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Maison Baseball : 20 capsules pour les 8 à 13 ans. Pas besoin d'un terrain pour progresser." />
+    {demo && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0D1B2A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+    <title>{title} | Maison Baseball</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <Header member={member} />
+    <main id="contenu">
+      {demo && <p class="demo-banner">Démonstration — aucun paiement ni compte réel. N’entrez aucune donnée personnelle.</p>}
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

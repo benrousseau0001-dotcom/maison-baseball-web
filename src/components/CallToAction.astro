@@ -1,0 +1,15 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = 'cta-fin' } = Astro.props;
+---
+
+<section class:list={['call-to-action', className]}>
+  <slot />
+</section>
+
+<style>
+  .call-to-action { text-align: center; background: var(--surface-dark); border-top: 1px solid var(--marine-2); padding: var(--space-7) var(--space-5); }
+  .call-to-action :global(h2) { text-transform: uppercase; }
+</style>

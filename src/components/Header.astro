@@ -1,0 +1,84 @@
+---
+const { member = false } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+  ['/', 'Accueil'],
+  ['/formation/', 'La formation'],
+  ['/tarifs/', 'Tarifs'],
+  ['/boutique/', 'Boutique'],
+  ['/a-propos/', 'À propos'],
+  ['/contact/', 'Contact'],
+];
+---
+
+<header class="site">
+  <a class="brand" href="/" aria-label="Maison Baseball — Accueil">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" /><path d="M5.5 5c2 2.5 2 11.5 0 14M18.5 5c-2 2.5-2 11.5 0 14" />
+    </svg>
+    <span>Maison <b>Baseball</b><small>Baseball à domicile</small></span>
+  </a>
+  <button type="button" class="menu-toggle" aria-controls="menu-site" aria-expanded="false">
+    <span aria-hidden="true">☰</span> Menu
+  </button>
+  <nav id="menu-site" aria-label="Navigation principale">
+    {links.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+  </nav>
+  <div class="header-actions">
+    <a class="pill cart" href="/panier/" id="panier-lien" aria-live="polite" aria-current={path === '/panier/' ? 'page' : undefined}>Panier (0)</a>
+    {member && <a class="pill member" href="/compte/" aria-current={path === '/compte/' ? 'page' : undefined}>Mon compte</a>}
+  </div>
+</header>
+
+<script>
+  import { renderCartCount } from '../scripts/cart.js';
+
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('menu-site');
+  if (toggle && menu) {
+    menu.classList.add('collapsible');
+    toggle.classList.add('ready');
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('open', open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+  renderCartCount();
+  window.addEventListener('pageshow', renderCartCount);
+  window.addEventListener('storage', renderCartCount);
+</script>
+
+<style>
+  header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--marine-2); background: var(--surface-dark); }
+  .brand { display: flex; align-items: center; gap: var(--space-2); color: var(--white); font: italic 700 22px/1 var(--font-title); text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  .brand svg { width: 23px; color: var(--orange); }
+  .brand b { color: var(--orange); }
+  .brand small { display: block; margin-top: 4px; color: var(--texte-doux); font: 600 9px/1 var(--font-body); letter-spacing: .12em; }
+  nav, .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  nav a, .pill, .menu-toggle { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+  nav a { color: var(--texte-doux); padding-block: 8px; }
+  nav a:hover, nav a[aria-current] { color: var(--orange); }
+  .pill { padding: 8px 12px; border-radius: var(--radius-pill); white-space: nowrap; }
+  .cart { background: var(--orange); color: var(--marine); }
+  .member, .menu-toggle { border: 1px solid var(--orange); background: transparent; color: var(--orange-clair); }
+  .member[aria-current] { background: var(--orange); color: var(--marine); }
+  .menu-toggle { display: none; border-radius: var(--radius-button); padding: 8px; cursor: pointer; }
+  @media (max-width: 1000px) {
+    header { flex-wrap: wrap; padding: var(--space-3) var(--space-4); }
+    nav { order: 1; width: 100%; }
+    nav.collapsible:not(.open) { display: none; }
+    .menu-toggle.ready { display: block; }
+  }
+  @media (max-width: 480px) {
+    header { gap: var(--space-2); }
+    .brand { font-size: 18px; }
+    .header-actions { gap: var(--space-2); }
+  }
+</style>
