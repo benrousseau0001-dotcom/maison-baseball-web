@@ -28,21 +28,19 @@ git commit -m "Décrire la modification"
 git push
 ```
 
-## Déploiement automatique sur Cloudflare Pages
+## Déploiement automatique sur Cloudflare Workers
 
-Dans **Workers & Pages**, créer un projet **Pages** avec **Connect to Git**. Autoriser l’intégration GitHub et choisir le dépôt ci-dessus.
+Le Worker `maison-baseball-web` est connecté au dépôt GitHub. [`wrangler.toml`](wrangler.toml) indique à Wrangler de publier les fichiers statiques de `dist/` générés par Astro.
 
 | Réglage | Valeur |
 | --- | --- |
 | Branche de production | `main` |
-| Préréglage | Astro, ou aucun préréglage avec les valeurs ci-dessous |
 | Commande de build | `npm run build` |
-| Dossier de sortie | `dist` |
-| Dossier racine | Racine du dépôt (champ vide) |
-| Variable de build | `NODE_VERSION=22.24.0` si la version `.nvmrc` n’est pas utilisée |
-| Déploiements automatiques | Activés sur `main`; aperçus sur les autres branches |
+| Commande de déploiement | `npx wrangler deploy` |
+| Dossiers de travail et de sortie | Racine du dépôt et `dist/` respectivement |
+| Version de Node | `22.24.0`, définie dans `.nvmrc` |
 
-Après la première compilation, vérifier l’adresse `*.pages.dev`, puis le statut du déploiement au push suivant. L’intégration Cloudflare déclenche directement les builds; elle ne nécessite pas de workflow GitHub Actions.
+Chaque push sur `main` déclenche un build et un déploiement via Cloudflare. Vérifier leur statut dans **Workers & Pages → maison-baseball-web**, puis ouvrir l’adresse `*.workers.dev` affichée. Pour vérifier la configuration localement sans publier, lancer `npm run build`, puis `npx wrangler deploy --dry-run`.
 
 ## Vérifications et limites de la préversion
 
